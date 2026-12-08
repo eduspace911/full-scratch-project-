@@ -1,0 +1,8 @@
+Puzzle Code changes to the bundled STEMpedia Dabble library (v1.5.2, LGPL-3.0, https://github.com/STEMpedia/Dabble):
+- src/SoftwareSerial.cpp, src/SoftwareSerial.h: wrapped in #if defined(__AVR__) so the library builds on non-AVR boards.
+- src/Dabble.cpp, DabbleClass::begin: Arduino Uno R4 (Renesas) and Raspberry Pi Pico (RP2040) use Serial1 for the Bluetooth module.
+- src/DabblePrint.h: removed the unused declaration "extern PrintClass PinStatus" (clashes with the Arduino core enum PinStatus on Uno R4 / Pico).
+- src/DabbleInputs.cpp, src/GamePadModule.cpp: added default "return 0;" to functions that could end without returning (ESP8266 builds treat this as an error).
+- src/ColorDetectorModule.cpp, src/GamePadModule.cpp (more functions): same default returns.
+- src/PinMonitorModule.h/.cpp: boards other than Uno / Nano / Mega: Uno R4 uses the Uno pin layout, other boards send no pin data (the library had no pin list for them and did not compile).
+- every src/*.cpp: '#pragma GCC diagnostic warning "-Wreturn-type"' so ESP8266 / Pico builds do not stop on functions without a final return.
